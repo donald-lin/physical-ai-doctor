@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physical-ai-doctor"
+version = "0.1.0"
+description = "Read-only health check for robot and edge-AI computers: JetPack, CUDA, TensorRT, PyTorch, OpenCV, ONNX Runtime, power mode, cameras, ROS 2."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["jetson", "jetpack", "robotics", "physical-ai", "tensorrt", "pytorch", "ros2", "edge-ai", "doctor", "diagnostics"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: System :: Systems Administration",
+  "Environment :: Console",
+]
+dependencies = []
+
+[project.scripts]
+physical-ai-doctor = "physical_ai_doctor.cli:main"
+pai-doctor = "physical_ai_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
